@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ultimate 3D Glass Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated Fluid Blobs -->
+    <div class="bubbles">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+    </div>
+
+    <!-- UI Glassmorphic Card Frame -->
+    <div class="calculator">
+        <div class="display" id="display">0</div>
+
+        <div class="buttons">
+            <!-- Row 1 Structure -->
+            <button class="ac" onclick="clearDisplay()">AC</button>
+            <button class="op" onclick="deleteLast()">DEL</button>
+            <button class="op" onclick="append('^')">^</button>
+            <button class="op" onclick="append('%')">%</button>
+
+            <!-- Row 2 Structure -->
+            <button onclick="append('7')">7</button>
+            <button onclick="append('8')">8</button>
+            <button onclick="append('9')">9</button>
+            <button class="op" onclick="append('/')">/</button>
+
+            <!-- Row 3 Structure -->
+            <button onclick="append('4')">4</button>
+            <button onclick="append('5')">5</button>
+            <button onclick="append('6')">6</button>
+            <button class="op" onclick="append('*')">*</button>
+
+            <!-- Row 4 Structure -->
+            <button onclick="append('1')">1</button>
+            <button onclick="append('2')">2</button>
+            <button onclick="append('3')">3</button>
+            <button class="op" onclick="append('-')">-</button>
+
+            <!-- Row 5 Structure -->
+            <button onclick="append('00')">00</button>
+            <button onclick="append('0')">0</button>
+            <button onclick="append('.')">.</button>
+            <button class="op" onclick="append('+')">+</button>
+
+            <!-- Row 6 Structure -->
+            <button class="op" onclick="append('(')">(</button>
+            <button class="op" onclick="append(')')">)</button>
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+ /* ==================== STYLESHEET (CSS) ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0a0a18;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* BACKGROUND BUBBLES */
+        .bubbles span {
+            position: absolute;
+            bottom: -150px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+            animation: rise 20s linear infinite;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(0); }
+            100% { transform: translateY(-1200px) scale(1); }
+        }
+
+        /* CALCULATOR */
+        .calculator {
+            width: 360px;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+            transform: perspective(1000px) rotateX(10deg);
+            transition: 0.4s;
+            z-index: 10;
+        }
+
+        .calculator:hover {
+            transform: perspective(1000px) rotateX(0deg) scale(1.02);
+        }
+
+        /* DISPLAY */
+        .display {
+            width: 100%;
+            height: 90px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 30px;
+            text-align: right;
+            padding: 20px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .display::-webkit-scrollbar {
+            height: 4px;
+        }
+        .display::-webkit-scrollbar-thumb {
+            background: rgba(0, 212, 255, 0.4);
+            border-radius: 10px;
+        }
+
+        /* BUTTON GRID */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        /* BUTTONS */
+        button {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: 0.2s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* HOVER EFFECT */
+        button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.08);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+
+        /* CLICK EFFECT */
+        button:active {
+            transform: scale(0.92);
+        }
+
+        /* RIPPLE EFFECT */
+        button::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.3);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            border-radius: 50%;
+            transition: 0.4s;
+        }
+
+        button:active::after {
+            transform: translate(-50%, -50%) scale(2);
+            opacity: 0;
+        }
+
+        /* SPECIAL BUTTONS */
+        .equal {
+            grid-column: span 2;
+            background: #00d4ff;
+            color: black;
+            font-weight: bold;
+        }
+        .equal:hover {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+        }
+
+        .ac {
+            background: #ff3b3b;
+        }
+        .ac:hover {
+            box-shadow: 0 0 15px rgba(255, 59, 59, 0.5);
+        }
+
+        .op {
+            background: rgba(255, 255, 255, 0.18);
+            color: #00d4ff;
+            font-weight: 600;
+        }
+
+        /* BUBBLES ANIMATION TIMINGS */
+        .bubbles span:nth-child(1) { left: 10%; width: 40px; height: 40px; animation-duration: 20s; }
+        .bubbles span:nth-child(2) { left: 20%; width: 25px; height: 25px; animation-duration: 14s; }
+        .bubbles span:nth-child(3) { left: 35%; width: 50px; height: 50px; animation-duration: 22s; }
+        .bubbles span:nth-child(4) { left: 55%; width: 30px; height: 30px; animation-duration: 18s; }
+        .bubbles span:nth-child(5) { left: 75%; width: 60px; height: 60px; animation-duration: 25s; }
+        .bubbles span:nth-child(6) { left: 90%; width: 20px; height: 20px; animation-duration: 16s; }
